@@ -9,6 +9,14 @@ to watch with its title and genre, and the app shows all movies in a list.
 
 ## How to run it
 
+### With Docker
+
+    docker run -d --name things -p 8080:8000 ecemnazibisler/team-09:v1
+
+Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
+
+### Without Docker
+
 You need Python 3.10 or newer.
 
 ```bash
@@ -75,3 +83,7 @@ No real names: this repository is public. -->
 - 2026-11-25: Claude (Anthropic), used by Ecem for checking the repository state against the Assessment 1 checklist, combining the team's AI entries and planning the last steps, checked by looking at the PRs, issues and README on GitHub herself
 - 2026-11-16 to 2026-11-25: Claude (Anthropic), used by Taha to check the status of our pull requests, explain the team plan and draft chat messages to the team, checked by Taha comparing it with GitHub
 - 2026-12-09: EcemNaz21, Claude, used for step-by-step instructions for .dockerignore, Docker Desktop and pushing the image, checked by comparing with the Assessment 2 sheet
+- 2026-12-09: Tahasrc, Claude, used for explaining the Dockerfile line by line and translating my own answers for docs/container.md into English, and for committing and posting my answer to Ecem's review question about EXPOSE and -p, checked by answering the three questions and Ecem's question myself in Turkish first
+- 2026-12-09: Tahasrc, Claude, wrote and posted my review of Kevin's PR #38 (Dockerfile) on my behalf: Approve with two line comments and a note about the missing CHANGELOG line, checked by comparing the Dockerfile with the three points from the assignment sheet that I had explained myself for docs/container.md
+- 2026-12-09: Tahasrc, Claude, solved the merge conflict in PR #37 on my laptop on my behalf (git merge origin/main, kept Ecem's and my lines in CHANGELOG.md and README.md), checked by GitHub showing the PR as mergeable; I will go through conflict solving with Claude after the assignment
+- 2026-12-09: Tahasrc, Claude, put Ecem's image name (ecemnazibisler/team-09:v1) into "How to run it" on my behalf, checked by Ecem's Docker Hub user name, which she sent me herself
