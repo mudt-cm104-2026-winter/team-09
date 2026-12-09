@@ -9,6 +9,14 @@ to watch with its title and genre, and the app shows all movies in a list.
 
 ## How to run it
 
+### With Docker
+
+    docker run -d --name things -p 8080:8000 <user>/team-09:v1
+
+Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
+
+### Without Docker
+
 You need Python 3.10 or newer.
 
 ```bash
@@ -74,3 +82,4 @@ No real names: this repository is public. -->
 - 2026-11-25: Claude (Anthropic), used by Taha to review Kevin's PR #27 (#26 dark cinema look) and post an Approve with one line comment on his behalf, checked by Taha reading the review on GitHub
 - 2026-11-25: Claude (Anthropic), used by Ecem for checking the repository state against the Assessment 1 checklist, combining the team's AI entries and planning the last steps, checked by looking at the PRs, issues and README on GitHub herself
 - 2026-11-16 to 2026-11-25: Claude (Anthropic), used by Taha to check the status of our pull requests, explain the team plan and draft chat messages to the team, checked by Taha comparing it with GitHub
+- 2026-12-09: Tahasrc, Claude, used for explaining the Dockerfile line by line and translating my own answers for docs/container.md into English, checked by answering the three questions myself in Turkish first
