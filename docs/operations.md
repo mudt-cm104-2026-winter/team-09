@@ -28,6 +28,17 @@ docker compose logs db
 
 When the page does not open, we look at the logs to see the error.
 
+## Stop one service
+
+```bash
+docker compose stop db
+docker compose ps -a
+docker compose logs app
+docker compose start db
+```
+
+`docker compose stop db` stops only the database, the app keeps running. In the browser we get an error page, because the app cannot reach the database. `docker compose ps -a` shows db as stopped ("Exited"), without `-a` it would not be in the list. `docker compose logs app` shows the error that the app cannot connect to db. `docker compose start db` starts the database again, and the movies are still there, because the data is in the volume.
+
 ## Stop it
 
 ```bash
@@ -42,4 +53,4 @@ Stops and removes the containers. The movies are not lost, because the data is i
 docker compose down -v
 ```
 
-`-v` also removes the volume. All movies are gone, and the database starts from zero. We use it when we want to start fresh.
+`-v` also removes the volume. All movies are gone, and the database starts from zero. We use it when we want to start fresh. We also need it after we change the password in `.env`: the old volume still has the old password, so the app would get "password authentication failed".
