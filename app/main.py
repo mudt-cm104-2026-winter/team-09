@@ -47,5 +47,5 @@ def add(title: str = Form(...), genre: str = Form(...)):
 @app.post("/remove/{entry_id}")
 def remove(entry_id: int):
     """The Remove button in each row sends the movie's id here."""
-    storage.remove_entry(entry_id)
+    storage.delete_entry(entry_id)
     return RedirectResponse("/", status_code=303)
