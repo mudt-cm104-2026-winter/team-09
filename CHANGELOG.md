@@ -23,3 +23,4 @@ Example:
 - docs/operations.md explains how to start, check, stop and reset the stack (#39)
 - .env.example and docs/configuration.md added (#44)
 - compose.yaml: app starts after db and restarts if it fails (#45)
+- README "How to run it" uses the stage-2 image (#49)

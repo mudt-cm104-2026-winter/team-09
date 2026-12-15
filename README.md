@@ -11,7 +11,7 @@ to watch with its title and genre, and the app shows all movies in a list.
 
 ### With Docker
 
-    docker run -d --name things -p 8080:8000 ecemnazibisler/team-09:v1
+    docker run -d --name things -p 8080:8000 ecemnazibisler/team-09:stage-2
 
 Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
 
@@ -92,3 +92,4 @@ No real names: this repository is public. -->
 - 2026-12-14: EcemNaz21, Claude, used for a first version of .env.example and docs/configuration.md and for reviewing PR #41, checked by comparing the variable names with compose.yaml and by explaining the four answers in my own words
 - 2026-12-15: Tahasrc, Claude, created the branch 45-depends-on, started Docker Desktop and ran the stack test (up, add an entry, stop db, ps -a, logs app, start db), committed and pushed the change and opened the PR on my behalf, and explained depends_on and restart, checked by writing the two lines in compose.yaml myself and answering the two questions in Turkish first
 - 2026-12-15: Tahasrc, Claude, posted my replies to Ecem's two comments on PR #40 on my behalf (13.12), and explained how to solve the merge conflict in PR #40, which I then solved myself in VS Code with "Accept Both Changes", checked by reading the result: no conflict markers left and both Ecem's and my lines kept
+- 2026-12-15: Tahasrc, Claude, created issue #49, changed the image name in "How to run it" from v1 to stage-2, added the CHANGELOG line, committed, pushed and opened the PR on my behalf, checked by the stage-2 tag on Ecem's Docker Hub page
