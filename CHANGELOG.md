@@ -18,6 +18,7 @@ Example:
 - Page has a dark cinema look (#26)
 - README Sources and Use of AI added (#16)
 - README Team table shows GitHub usernames and roles (#29)
-- .dockerignore added (#32)
+- .dockerignore added (#34)
 - docs/container.md explains the container, and the README shows how to run it with Docker (#35)
 - docs/operations.md explains how to start, check, stop and reset the stack (#39)
+- .env.example and docs/configuration.md added (#44)
