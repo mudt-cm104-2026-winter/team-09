@@ -9,15 +9,16 @@ to watch with its title and genre, and the app shows all movies in a list.
 
 ## How to run it
 
-### With Docker
+### With Docker Compose
 
-    docker run -d --name things -p 8080:8000 ecemnazibisler/team-09:v1
+    cp .env.example .env
+    docker compose up -d
 
-Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
+Put your own password into `.env` first (only letters, digits and `-`). Then open http://localhost:8080. The image is `ecemnazibisler/team-09:stage-2` on Docker Hub. More commands are in [docs/operations.md](docs/operations.md).
 
 ### Without Docker
 
-You need Python 3.10 or newer.
+You need Python 3.10 or newer and a running Postgres database. Set `DATABASE_URL` to it first, for example `export DATABASE_URL=postgresql://movies:<password>@localhost:5432/movies`.
 
 ```bash
 python3 -m venv .venv
@@ -28,7 +29,7 @@ uvicorn app.main:app --reload
 
 Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 
-The entries are kept in memory: after a restart the list is empty again.
+The entries are kept in a Postgres database. With Docker Compose the database is in a named volume, so the entries are still there after a restart.
 
 ## Team
 
@@ -92,6 +93,8 @@ No real names: this repository is public. -->
 - 2026-12-14: EcemNaz21, Claude, used for a first version of .env.example and docs/configuration.md and for reviewing PR #41, checked by comparing the variable names with compose.yaml and by explaining the four answers in my own words
 - 2026-12-15: Tahasrc, Claude, created the branch 45-depends-on, started Docker Desktop and ran the stack test (up, add an entry, stop db, ps -a, logs app, start db), committed and pushed the change and opened the PR on my behalf, and explained depends_on and restart, checked by writing the two lines in compose.yaml myself and answering the two questions in Turkish first
 - 2026-12-15: Tahasrc, Claude, posted my replies to Ecem's two comments on PR #40 on my behalf (13.12), and explained how to solve the merge conflict in PR #40, which I then solved myself in VS Code with "Accept Both Changes", checked by reading the result: no conflict markers left and both Ecem's and my lines kept
+- 2026-12-15: Tahasrc, Claude, created issue #49, changed the image name in "How to run it" from v1 to stage-2, then after Ecem's review replaced docker run with the docker compose way and fixed the sentences about Postgres, added the CHANGELOG line, committed, pushed, opened the PR and answered her two comments on my behalf, checked by the stage-2 tag on Ecem's Docker Hub page
+- 2026-12-15: Tahasrc, Claude, checked Kevin's PR #51 (docs/architecture.md) against compose.yaml and posted my review on my behalf: Approve with two line comments (depends_on and restart, and a question about the drawing), checked by reading the Turkish summary of architecture.md and agreeing to the review text first
 - 2026-12-09: KevinT67, Claude, used to plan stage 2 for our team (seats, order of the PRs, review circle) as a shared work guide, checked by comparing it with the assessment sheet and the updated mail from the lecturer
 - 2026-12-09: KevinT67, Claude, used to write the descriptions of the epic Container (#32) and its sub-issues #33, #34, #35, checked by comparing them with the "Done when" column of the sheet
 - 2026-12-09: KevinT67, Claude, used to explain the Dockerfile steps and to fix errors while building it (Docker Desktop not running, container name already in use, fresh clone), and it looked at my Dockerfile in VS Code, checked by building the image and opening localhost:8080
@@ -100,3 +103,4 @@ No real names: this repository is public. -->
 - 2026-12-13: KevinT67, Claude, used to read Ecem's review of PR #41 and to write the descriptions of the epic Stack (#42) and its sub-issues #43, #44, #45, checked by Ecem approving the PR after the changes
 - 2026-12-14: KevinT67, Claude, used to check Ecem's PR #46 and to draft my line comment and review, checked by comparing .env.example with compose.yaml and by starting the stack from a fresh clone with cp .env.example .env
 - 2026-12-15: KevinT67, Claude, used to check the state of our repository and to plan my remaining tasks, and for a first version of docs/architecture.md, checked by comparing every statement with compose.yaml and rewriting it in my own words
+- 2026-12-15: Tahasrc, Claude, solved the merge conflict in PR #50 on my behalf (git merge origin/main, kept Kevin's and my lines in CHANGELOG.md and README.md), checked by GitHub showing the PR as mergeable
