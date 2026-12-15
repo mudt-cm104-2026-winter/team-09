@@ -23,3 +23,5 @@ Example:
 - docs/operations.md explains how to start, check, stop and reset the stack (#39)
 - .env.example and docs/configuration.md added (#44)
 - compose.yaml: app starts after db and restarts if it fails (#45)
+- compose.yaml with app and db (Postgres) and a named volume (#43)
+- docs/architecture.md explains the stack (#47)
