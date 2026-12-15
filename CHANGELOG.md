@@ -24,3 +24,5 @@ Example:
 - .env.example and docs/configuration.md added (#44)
 - compose.yaml: app starts after db and restarts if it fails (#45)
 - README "How to run it" uses docker compose and names the stage-2 image (#49)
+- compose.yaml with app and db (Postgres) and a named volume (#43)
+- docs/architecture.md explains the stack (#47)
